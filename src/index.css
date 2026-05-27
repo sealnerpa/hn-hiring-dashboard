@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Override the library's bundled font with Helvetica Neue. */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+/* ---------- Theme tokens ---------- */
+:root,
+:root[data-theme="light"] {
+  --c-bg-1: #f0ead0;
+  --c-bg-2: #e8f0d8;
+  --c-bg-base: #fbf8ee;
+  --c-heading: #3d2e1a;
+  --c-text: #5a4530;
+  --c-muted: #8a7550;
+  --c-border: #c9b88a;
+  --c-surface: #ffffff;
+  --c-surface-hover: #f5efd6;
+  --c-card: #ffffff;
+  --c-card-border: #dccfa8;
+  --c-card-shadow: #c9b88a;
+  --c-tag-bg: #fbf8ee;
+  --c-accent: #3fb88c;
+}
+
+:root[data-theme="dark"] {
+  --c-bg-1: #1f3030;
+  --c-bg-2: #243a3a;
+  --c-bg-base: #142222;
+  --c-heading: #f5efd6;
+  --c-text: #d9cba0;
+  --c-muted: #8fa39a;
+  --c-border: #3a5050;
+  --c-surface: #1f3030;
+  --c-surface-hover: #2a3d3a;
+  --c-card: #1c2b2b;
+  --c-card-border: #3a5050;
+  --c-card-shadow: #0a1414;
+  --c-tag-bg: #243838;
+  --c-accent: #5fd6a8;
+}
+
+body {
+  background:
+    radial-gradient(circle at 0% 0%, var(--c-bg-1) 0%, transparent 35%),
+    radial-gradient(circle at 100% 100%, var(--c-bg-2) 0%, transparent 35%),
+    var(--c-bg-base);
+  background-attachment: fixed;
+  color: var(--c-text);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+/* The library's Select dropdown panel defaults to z-index 100. Bump it. */
+[class*="animal-dropdown-"] {
+  z-index: 9999 !important;
+}
+
+/* Themed scrollbar. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-border);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-muted);
+}
